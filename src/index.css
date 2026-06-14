@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: #BF7E46;
+  --color-brand-primary-hover: #A66C3B;
+  --color-brand-secondary: #FBEDD6;
+  --color-brand-accent: #97C6E0;
+}
+
+body {
+  background: radial-gradient(circle at top left, var(--color-brand-secondary) 0%, var(--color-brand-accent) 100%);
+  background-attachment: fixed;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Liquid Glass Utilities */
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/40 backdrop-blur-2xl border border-white/40 shadow-xl rounded-[40px];
+  }
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-lg rounded-[40px] transition-all duration-300;
+  }
+  .glass-button {
+    @apply bg-white/40 backdrop-blur-md border border-white/20 hover:bg-white/60 transition-all duration-200 shadow-sm rounded-2xl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-primary to-brand-primary-hover bg-clip-text text-transparent;
+  }
+}

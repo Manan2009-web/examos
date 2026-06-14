@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile holding academic data.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the student." },
+        "name": { "type": "string", "description": "Full name of the student." },
+        "enrollmentNumber": { "type": "string", "description": "Official enrollment / ID number." },
+        "class": { "type": "string", "description": "Academic stream / batch." },
+        "semester": { "type": "string", "description": "Current semester." },
+        "department": { "type": "string", "description": "Current department." },
+        "academicStructure": { "type": "string", "description": "Diploma / Degree / Engineering etc." },
+        "createdAt": { "type": "number", "description": "Timestamp when registered." }
+      },
+      "required": ["id", "name", "enrollmentNumber", "class", "semester", "department", "academicStructure"]
+    },
+    "Faculty": {
+      "title": "Faculty",
+      "description": "Faculty profile holding department info.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the faculty member." },
+        "name": { "type": "string", "description": "Full name of the faculty." },
+        "subject": { "type": "string", "description": "Primary subject of instruction." },
+        "department": { "type": "string", "description": "Department name." }
+      },
+      "required": ["id", "name", "subject", "department"]
+    },
+    "VivaSession": {
+      "title": "VivaSession",
+      "description": "Active or completed AI Viva session master entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "syllabus": { "type": "string" },
+        "department": { "type": "string" },
+        "semester": { "type": "string" },
+        "class": { "type": "string" },
+        "questionLimit": { "type": "number" },
+        "syllabusRestricted": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "subject", "topic", "syllabus", "department", "semester", "class"]
+    },
+    "WrittenExam": {
+      "title": "WrittenExam",
+      "description": "Written exam structure and questions set.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "department": { "type": "string" },
+        "semester": { "type": "string" },
+        "class": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "title", "subject", "durationMinutes", "department", "semester", "class"]
+    },
+    "Response": {
+      "title": "Response",
+      "description": "Student responses to specific examinations or questions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "examId": { "type": "string" },
+        "score": { "type": "number" },
+        "feedback": { "type": "string" },
+        "generatedAt": { "type": "number" }
+      },
+      "required": ["studentId", "examId", "score"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Comprehensive AI scorecard and diagnostics report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "subject": { "type": "string" },
+        "examScore": { "type": "number" },
+        "vivaScore": { "type": "number" },
+        "aiSummary": { "type": "string" },
+        "generatedAt": { "type": "number" }
+      },
+      "required": ["studentId", "studentName", "subject"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "College departments options lookup.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Semester": {
+      "title": "Semester",
+      "description": "College semester lookup.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Class": {
+      "title": "Class",
+      "description": "Classroom sections lookup.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "departmentId": { "type": "string" },
+        "semesterId": { "type": "string" }
+      },
+      "required": ["id", "name", "departmentId", "semesterId"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Alert notifications when a new active activity is published.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "targetDepartment": { "type": "string" },
+        "targetSemester": { "type": "string" },
+        "targetClass": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["id", "title", "message", "targetDepartment", "targetSemester", "targetClass", "createdAt"]
+    },
+    "ActiveSession": {
+      "title": "ActiveSession",
+      "description": "A scheduled active exam or viva window for a specific target class.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "activityId": { "type": "string" },
+        "subject": { "type": "string" },
+        "facultyName": { "type": "string" },
+        "targetDepartment": { "type": "string" },
+        "targetSemester": { "type": "string" },
+        "targetClass": { "type": "string" },
+        "startTime": { "type": "number" },
+        "endTime": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name", "type", "activityId", "subject", "facultyName", "targetDepartment", "targetSemester", "targetClass", "startTime", "endTime"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Registered students lookup"
+    },
+    "/faculty/{facultyId}": {
+      "schema": "Faculty",
+      "description": "Registered faculty logs"
+    },
+    "/vivaSessions/{vivaSessionId}": {
+      "schema": "VivaSession",
+      "description": "Setup Viva sessions for students to take"
+    },
+    "/exams/{examId}": {
+      "schema": "WrittenExam",
+      "description": "Published examinations"
+    },
+    "/responses/{responseId}": {
+      "schema": "Response",
+      "description": "Evaluation logs of students answers"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Detailed multi-sheet performance reviews and analysis"
+    },
+    "/departments/{departmentId}": {
+      "schema": "Department",
+      "description": "Departments records"
+    },
+    "/semesters/{semesterId}": {
+      "schema": "Semester",
+      "description": "Semesters records"
+    },
+    "/classes/{classId}": {
+      "schema": "Class",
+      "description": "Classes records"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Sheduler notifications"
+    },
+    "/activeSessions/{sessionId}": {
+      "schema": "ActiveSession",
+      "description": "Active sessions for Exam of Viva schedules"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "ExamOS AI",
+  "description": "AI-Powered Intelligent Examination Operating System featuring adaptive conversational AI Vivas, live exam grading, and detailed multi-sheet diagnostic reporting.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
